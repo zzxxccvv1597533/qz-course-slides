@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八字正課 — 可青老師</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Noto+Serif+TC:wght@200;300;400;500;600;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS VARIABLES — exact v19 tokens
+   ============================================ */
+:root {
+  --paper: #FAF7F2;
+  --paper-warm: #F2EDE4;
+  --brown: #3A342C;
+  --brown-body: #5A534A;
+  --brown-muted: #9A938A;
+  --brown-faint: #C4BDB4;
+  --gold: #D4A84C;
+  --gold-bright: #E8C06A;
+  --gold-light: #C4A45A;
+  --gold-dim: #A88A50;
+  --gold-line: #B8963E;
+  --el-wood: #6AAE7A;
+  --el-fire: #E88A5A;
+  --el-earth: #D4A84C;
+  --el-metal: #A898D0;
+  --el-water: #5A9AD8;
+  --f-title: 'Shippori Mincho', 'Noto Serif TC', serif;
+  --f-body: 'Noto Serif TC', serif;
+  --f-mono: 'DM Mono', monospace;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--f-body);
+  font-weight: 300;
+  color: var(--brown-body);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  z-index: 1000;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+/* ============================================
+   SLIDE BASE
+   ============================================ */
+.slide {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(32px, 6vh, 64px) clamp(24px, 8vw, 96px);
+  background: var(--paper);
+}
+
+/* ── Corner L-Decorations ── */
+.slide::before,
+.slide::after {
+  content: '';
+  position: absolute;
+  background: var(--gold-line);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 3;
+}
+.slide::before {
+  top: clamp(16px, 3vw, 40px);
+  left: clamp(16px, 3vw, 40px);
+  width: clamp(24px, 3.5vw, 48px);
+  height: 1px;
+}
+.slide::after {
+  top: clamp(16px, 3vw, 40px);
+  left: clamp(16px, 3vw, 40px);
+  width: 1px;
+  height: clamp(24px, 3.5vw, 48px);
+}
+
+/* Bottom-right corner via inner element */
+.slide-inner::before,
+.slide-inner::after {
+  content: '';
+  position: absolute;
+  background: var(--gold-line);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 3;
+}
+.slide-inner::before {
+  bottom: clamp(16px, 3vw, 40px);
+  right: clamp(16px, 3vw, 40px);
+  width: clamp(24px, 3.5vw, 48px);
+  height: 1px;
+}
+.slide-inner::after {
+  bottom: clamp(16px, 3vw, 40px);
+  right: clamp(16px, 3vw, 40px);
+  width: 1px;
+  height: clamp(24px, 3.5vw, 48px);
+}
+
+.slide-inner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── Ink Wash / Sumi-e Backgrounds ── */
+.wash-gold {
+  background:
+    radial-gradient(ellipse 60% 40% at 85% 10%, rgba(184,150,62,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 25% at 75% 20%, rgba(212,168,76,0.16) 0%, transparent 50%),
+    radial-gradient(ellipse 20% 40% at 90% 50%, rgba(200,170,110,0.10) 0%, transparent 60%),
+    var(--paper);
+}
+.wash-blue {
+  background:
+    radial-gradient(ellipse 55% 45% at 10% 85%, rgba(120,160,200,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 25% 30% at 20% 75%, rgba(90,154,216,0.14) 0%, transparent 50%),
+    radial-gradient(ellipse 35% 20% at 5% 60%, rgba(150,180,210,0.10) 0%, transparent 60%),
+    var(--paper);
+}
+.wash-both {
+  background:
+    radial-gradient(ellipse 55% 40% at 85% 10%, rgba(184,150,62,0.20) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 25% at 78% 18%, rgba(212,168,76,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(120,160,200,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 25% 20% at 18% 80%, rgba(90,154,216,0.12) 0%, transparent 50%),
+    var(--paper);
+}
+.wash-warm {
+  background:
+    radial-gradient(ellipse 40% 35% at 70% 20%, rgba(200,180,140,0.14) 0%, transparent 60%),
+    var(--paper-warm);
+}
+
+/* ── Ink stain blobs ── */
+.ink-stain-tr {
+  position: absolute;
+  top: -5vh;
+  right: -5vw;
+  width: 45vw;
+  height: 45vh;
+  background: radial-gradient(ellipse at center, rgba(184,150,62,0.18) 0%, rgba(184,150,62,0.10) 30%, transparent 70%);
+  border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+  transform: rotate(-15deg);
+  pointer-events: none;
+  z-index: 0;
+}
+.ink-stain-bl {
+  position: absolute;
+  bottom: -8vh;
+  left: -5vw;
+  width: 40vw;
+  height: 40vh;
+  background: radial-gradient(ellipse at center, rgba(120,160,200,0.18) 0%, rgba(120,160,200,0.10) 30%, transparent 70%);
+  border-radius: 55% 45% 40% 60% / 45% 55% 45% 55%;
+  transform: rotate(10deg);
+  pointer-events: none;
+  z-index: 0;
+}
+.ink-stain-tl {
+  position: absolute;
+  top: -3vh;
+  left: -3vw;
+  width: 35vw;
+  height: 35vh;
+  background: radial-gradient(ellipse at center, rgba(184,150,62,0.16) 0%, rgba(184,150,62,0.08) 35%, transparent 65%);
+  border-radius: 45% 55% 60% 40% / 55% 45% 50% 50%;
+  transform: rotate(5deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Organic Blob Decorations ── */
+.blob-tr {
+  position: absolute; top: -15%; right: -12%; width: 35%; height: 40%;
+  background: radial-gradient(ellipse 60% 50% at 70% 30%, rgba(184,150,62,0.20), rgba(200,170,110,0.06) 40%, transparent 65%);
+  border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+  pointer-events: none; z-index: 0;
+}
+.blob-bl {
+  position: absolute; bottom: -15%; left: -12%; width: 30%; height: 35%;
+  background: radial-gradient(ellipse 55% 45% at 30% 70%, rgba(120,160,200,0.18), rgba(150,180,210,0.05) 40%, transparent 60%);
+  border-radius: 55% 45% 40% 60% / 45% 55% 45% 55%;
+  pointer-events: none; z-index: 0;
+}
+.blob-tr-blue {
+  position: absolute; top: -5%; right: -5%; width: 40%; height: 45%;
+  background: radial-gradient(ellipse at center, rgba(120,160,200,0.14), transparent 70%);
+  clip-path: polygon(100% 0%, 60% 0%, 45% 15%, 50% 40%, 65% 55%, 85% 50%, 100% 35%);
+  pointer-events: none; z-index: 0;
+}
+.blob-bl-gold {
+  position: absolute; bottom: -15%; left: -12%; width: 30%; height: 35%;
+  background: radial-gradient(ellipse 55% 45% at 30% 70%, rgba(184,150,62,0.18), rgba(200,170,110,0.05) 40%, transparent 60%);
+  border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Seigaiha Pattern Decoration ── */
+.sei-decor-br {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 50px);
+  right: clamp(20px, 4vw, 50px);
+  width: clamp(80px, 12vw, 160px);
+  height: clamp(56px, 8vw, 112px);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+.sei-decor-bl {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 50px);
+  left: clamp(20px, 4vw, 50px);
+  width: clamp(80px, 12vw, 160px);
+  height: clamp(56px, 8vw, 112px);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+.sei-decor-tr {
+  position: absolute;
+  top: clamp(20px, 4vh, 50px);
+  right: clamp(20px, 4vw, 50px);
+  width: clamp(80px, 12vw, 160px);
+  height: clamp(56px, 8vw, 112px);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   SLIDE FOOTER — v19 style
+   ============================================ */
+.slide-footer {
+  position: absolute;
+  bottom: clamp(12px, 2vh, 24px);
+  left: clamp(24px, 4vw, 48px);
+  right: clamp(24px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+  font-family: var(--f-mono);
+  font-size: clamp(10px, 1vw, 13px);
+  color: var(--brown-faint);
+  letter-spacing: 0.05em;
+}
+.slide-footer .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(150,130,90,0.12), transparent);
+}
+.slide-footer .line-r {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(270deg, rgba(150,130,90,0.12), transparent);
+}
+
+/* ============================================
+   CONTENT WRAPPER — wider max-width
+   ============================================ */
+.slide-content {
+  width: 100%;
+  max-width: 1400px;
+  text-align: left;
+  position: relative;
+  z-index: 10;
+}
+
+.slide-content--center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1400px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================
+   TYPOGRAPHY — 1.5-2x bigger
+   ============================================ */
+.slide-title {
+  font-family: var(--f-title);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: var(--brown);
+  margin-bottom: clamp(6px, 1vh, 16px);
+  letter-spacing: 0.02em;
+  position: relative;
+  display: inline-block;
+}
+
+/* Gold underline */
+.slide-title::after {
+  content: '';
+  display: block;
+  width: clamp(50px, 10vw, 100px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(184,150,62,0.5), transparent);
+  margin: clamp(6px, 0.8vw, 14px) auto 0;
+}
+
+.slide-title--center {
+  text-align: center;
+}
+.slide-title--center::after {
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+
+.slide-subtitle {
+  font-family: var(--f-body);
+  font-weight: 300;
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  color: var(--brown-muted);
+  margin-bottom: clamp(16px, 3vh, 32px);
+}
+
+.mono-label {
+  font-family: var(--f-mono);
+  font-size: clamp(11px, 1.2vw, 16px);
+  letter-spacing: 0.3em;
+  color: var(--gold-line);
+  text-transform: uppercase;
+  margin-bottom: clamp(10px, 2vh, 20px);
+}
+
+.gold-text { color: var(--gold); }
+.gold-line-text { color: var(--gold-line); }
+.muted-text { color: var(--brown-muted); }
+.brown-text { color: var(--brown); }
+
+.text-huge {
+  font-family: var(--f-title);
+  font-weight: 800;
+  font-size: clamp(44px, 6vw, 88px);
+  color: var(--brown);
+}
+
+.text-large {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 44px);
+}
+
+.text-medium {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  line-height: 1.7;
+}
+
+.text-small {
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+}
+
+/* ============================================
+   GOLD DIVIDERS
+   ============================================ */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,150,100,0.25), transparent);
+  margin: clamp(10px, 2vh, 20px) 0;
+}
+
+.gold-divider {
+  width: clamp(40px, 6vw, 70px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(184,150,62,0.5), transparent);
+  margin: clamp(10px, 2vh, 20px) auto;
+}
+
+/* ============================================
+   INFO CARD — richer, wider, thicker border
+   ============================================ */
+.info-card {
+  background: rgba(180,170,155,0.05);
+  border: 1.5px solid rgba(180,150,100,0.15);
+  border-radius: 10px;
+  padding: clamp(16px, 2.5vw, 32px);
+  position: relative;
+}
+.info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,150,100,0.12), transparent);
+}
+
+/* ============================================
+   WRITE CARD — fill-time
+   ============================================ */
+.write-card {
+  background: rgba(180,170,155,0.06);
+  border-radius: 10px;
+  padding: clamp(20px, 3.5vw, 40px);
+  position: relative;
+  box-shadow: inset 0 0 0 1.5px rgba(180,150,100,0.18);
+  max-width: 700px;
+  width: 100%;
+}
+.write-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,150,100,0.15), transparent);
+}
+
+/* ============================================
+   CARDS — wider, more padding
+   ============================================ */
+.card-row {
+  display: flex;
+  gap: clamp(10px, 2vw, 20px);
+  width: 100%;
+  margin-top: clamp(16px, 3vh, 28px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(180,170,155,0.05);
+  border: 1.5px solid rgba(180,150,100,0.12);
+  border-radius: 10px;
+  padding: clamp(16px, 2.5vw, 32px);
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,150,100,0.12), transparent);
+}
+
+.card--gold-border {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(212, 168, 76, 0.15);
+}
+
+.card-label {
+  font-family: var(--f-mono);
+  font-size: clamp(10px, 1vw, 14px);
+  letter-spacing: 0.15em;
+  color: var(--gold-line);
+  margin-bottom: clamp(6px, 0.8vh, 10px);
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  color: var(--brown);
+  margin-bottom: clamp(4px, 0.5vh, 8px);
+}
+
+.card-body {
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+  color: var(--brown-muted);
+  line-height: 1.7;
+}
+
+/* ============================================
+   BULLET LIST — bigger
+   ============================================ */
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(12px, 2vh, 24px) 0;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 1.6em;
+  margin-bottom: clamp(10px, 1.5vh, 18px);
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  line-height: 1.7;
+  color: var(--brown-body);
+}
+
+.bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ============================================
+   NUMBERED LIST — bigger
+   ============================================ */
+.numbered-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(12px, 2vh, 24px) 0;
+}
+
+.numbered-list li {
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.8;
+  color: var(--brown-body);
+  margin-bottom: clamp(8px, 1.2vh, 16px);
+}
+
+.numbered-list .num {
+  font-family: var(--f-mono);
+  color: var(--gold);
+  margin-right: 0.5em;
+}
+
+/* ============================================
+   QUOTE — much more prominent
+   ============================================ */
+.quote {
+  padding: clamp(12px, 2vw, 24px);
+  border-left: 3px solid rgba(184,150,62,0.5);
+  font-family: var(--f-title);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  color: var(--brown-muted);
+  background: linear-gradient(90deg, rgba(180,150,100,0.04), transparent);
+  margin-top: auto;
+  max-width: 700px;
+}
+
+.quote--right {
+  align-self: flex-end;
+  text-align: right;
+  border-left: none;
+  border-right: 3px solid rgba(180,150,100,0.4);
+  background: linear-gradient(270deg, rgba(180,150,100,0.04), transparent);
+}
+
+/* ============================================
+   TABLE — bigger, more luxurious
+   ============================================ */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: clamp(12px, 2vh, 24px);
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+}
+
+.data-table th {
+  background: var(--gold);
+  color: white;
+  font-family: var(--f-title);
+  font-weight: 700;
+  padding: clamp(10px, 1.5vw, 18px);
+  text-align: left;
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+}
+
+.data-table td {
+  padding: clamp(10px, 1.5vw, 18px);
+  border-bottom: 1px solid rgba(180,150,100,0.1);
+  line-height: 1.6;
+}
+
+.data-table tr:nth-child(even) td {
+  background: var(--paper-warm);
+}
+
+.data-table tr:nth-child(odd) td {
+  background: var(--paper);
+}
+
+/* Table element color cells */
+.data-table .el-cell-wood { color: var(--el-wood); font-weight: 600; }
+.data-table .el-cell-fire { color: var(--el-fire); font-weight: 600; }
+.data-table .el-cell-earth { color: var(--el-earth); font-weight: 600; }
+.data-table .el-cell-metal { color: var(--el-metal); font-weight: 600; }
+.data-table .el-cell-water { color: var(--el-water); font-weight: 600; }
+
+/* ============================================
+   FIVE ELEMENT ORBS — MUCH bigger, dramatic 3D
+   ============================================ */
+.element-row {
+  display: flex;
+  gap: clamp(16px, 3vw, 36px);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: clamp(20px, 4vh, 40px) 0;
+}
+
+.element-orb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1vh, 14px);
+}
+
+.orb {
+  width: clamp(80px, 8vw, 130px);
+  height: clamp(80px, 8vw, 130px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-title);
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 42px);
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.1);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+/* Orbital ring */
+.orb::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid;
+  opacity: 0.3;
+}
+
+.orb-wood { background: radial-gradient(circle at 30% 25%, #b0f0c0, #8FD4A0 40%, #6AAE7A); }
+.orb-wood::after { border-color: #6AAE7A; }
+.orb-fire { background: radial-gradient(circle at 30% 25%, #ffd0a8, #F4A878 40%, #E88A5A); }
+.orb-fire::after { border-color: #E88A5A; }
+.orb-earth { background: radial-gradient(circle at 30% 25%, #f5e0a0, #E8C880 40%, #D4A84C); }
+.orb-earth::after { border-color: #D4A84C; }
+.orb-metal { background: radial-gradient(circle at 30% 25%, #e0d8f8, #C4B8E8 40%, #A898D0); }
+.orb-metal::after { border-color: #A898D0; }
+.orb-water { background: radial-gradient(circle at 30% 25%, #a8d8f8, #7CB8E8 40%, #5A9AD8); }
+.orb-water::after { border-color: #5A9AD8; }
+
+.orb-label {
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  color: var(--brown-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ============================================
+   BADGE — gold gradient circle, bigger
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(28px, 3.5vw, 40px);
+  height: clamp(28px, 3.5vw, 40px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--gold-bright), var(--gold));
+  color: var(--brown);
+  font-family: var(--f-title);
+  font-weight: 800;
+  font-size: clamp(13px, 1.4vw, 18px);
+  box-shadow: 0 3px 8px rgba(180,150,100,0.35);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   FILL-TIME SLIDE — bigger
+   ============================================ */
+.fill-emoji-removed {
+  font-size: clamp(44px, 6vw, 72px);
+  margin-bottom: clamp(6px, 1.5vh, 16px);
+}
+
+.fill-title {
+  font-family: var(--f-title);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: var(--gold);
+  margin-bottom: clamp(16px, 3vh, 28px);
+}
+
+.fill-instruction {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  color: var(--brown);
+  margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+.fill-detail {
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+  color: var(--brown-muted);
+}
+
+/* ============================================
+   SECTION COMPLETE
+   ============================================ */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(12px, 2vh, 24px) 0;
+  text-align: left;
+}
+
+.check-list li {
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: var(--brown-body);
+  margin-bottom: clamp(6px, 1vh, 14px);
+  line-height: 1.6;
+  padding-left: 1.8em;
+  position: relative;
+}
+
+.check-list li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--el-wood);
+  font-weight: 700;
+}
+
+/* ============================================
+   TWO-COLUMN LAYOUT
+   ============================================ */
+.two-col {
+  display: flex;
+  gap: clamp(20px, 3.5vw, 40px);
+  width: 100%;
+  margin-top: clamp(12px, 2vh, 24px);
+  align-items: flex-start;
+}
+.two-col > * { flex: 1; }
+
+/* ============================================
+   YEAR BOXES — bigger (60px+ wide)
+   ============================================ */
+.year-row {
+  display: flex;
+  gap: clamp(8px, 1.2vw, 16px);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: clamp(20px, 4vh, 40px) 0;
+}
+
+.year-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 0.6vh, 8px);
+}
+
+.year-box .year-label {
+  font-family: var(--f-mono);
+  font-size: clamp(10px, 1.1vw, 14px);
+  color: var(--brown-muted);
+}
+
+.year-box .year-branch {
+  width: clamp(60px, 6vw, 90px);
+  height: clamp(60px, 6vw, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-title);
+  font-weight: 800;
+  font-size: clamp(22px, 2.5vw, 36px);
+  background: rgba(180,170,155,0.05);
+  border: 1.5px solid rgba(180,150,100,0.15);
+  border-radius: 10px;
+  position: relative;
+}
+.year-box .year-branch::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,150,100,0.1), transparent);
+}
+
+/* ============================================
+   CROSS DIAGRAM — bigger
+   ============================================ */
+.cross-container {
+  display: flex;
+  gap: clamp(32px, 8vw, 80px);
+  justify-content: center;
+  margin: clamp(16px, 3vh, 32px) 0;
+  flex-wrap: wrap;
+}
+
+.cross-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.cross-diagram .cross-label {
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: var(--gold);
+  margin-bottom: clamp(6px, 1vh, 14px);
+}
+
+.cross-grid {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto auto;
+  gap: 0;
+  align-items: center;
+  justify-items: center;
+}
+
+.cross-cell {
+  width: clamp(56px, 6vw, 84px);
+  height: clamp(40px, 4.5vw, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-title);
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  color: var(--brown);
+}
+
+.cross-cell--box {
+  background: rgba(180,170,155,0.05);
+  border: 1.5px solid rgba(180,150,100,0.18);
+  border-radius: 6px;
+}
+
+.cross-cell--line {
+  color: var(--gold);
+  font-size: clamp(18px, 1.8vw, 26px);
+}
+
+/* ============================================
+   COLORED BORDER CARDS
+   ============================================ */
+.card--fire-top { border-top: 3px solid var(--el-fire); }
+.card--water-top { border-top: 3px solid var(--el-water); }
+.card--earth-top { border-top: 3px solid var(--el-earth); }
+.card--wood-top { border-top: 3px solid var(--el-wood); }
+.card--metal-top { border-top: 3px solid var(--el-metal); }
+
+/* ============================================
+   ELEMENT COLOR TEXT
+   ============================================ */
+.el-wood { color: var(--el-wood); }
+.el-fire { color: var(--el-fire); }
+.el-earth { color: var(--el-earth); }
+.el-metal { color: var(--el-metal); }
+.el-water { color: var(--el-water); }
+
+/* ============================================
+   PROMPT CARDS — bigger
+   ============================================ */
+.prompt-card {
+  background: rgba(180,170,155,0.05);
+  border: 1.5px solid rgba(180,150,100,0.12);
+  border-radius: 10px;
+  padding: clamp(14px, 2vw, 28px) clamp(16px, 2.5vw, 32px);
+  margin-bottom: clamp(8px, 1.2vh, 16px);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: var(--brown-body);
+  line-height: 1.7;
+  position: relative;
+}
+.prompt-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,150,100,0.12), transparent);
+}
+
+/* ============================================
+   TEN GODS GRID — bigger
+   ============================================ */
+.ten-gods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(6px, 1vh, 14px) clamp(20px, 3.5vw, 40px);
+  margin: clamp(12px, 2vh, 24px) 0;
+}
+
+.ten-gods-grid .tg-item {
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--brown-body);
+  padding: clamp(8px, 1vh, 14px) 0;
+  border-bottom: 1px solid rgba(180,150,100,0.08);
+}
+
+.ten-gods-grid .tg-name {
+  font-family: var(--f-title);
+  font-weight: 700;
+  color: var(--brown);
+  margin-right: 0.3em;
+}
+
+/* ============================================
+   REVEAL ANIMATION — v19 subtle fade-up
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal:nth-child(2) { transition-delay: 0.15s; }
+.reveal:nth-child(3) { transition-delay: 0.75s; }
+.reveal:nth-child(4) { transition-delay: 0.45s; }
+.reveal:nth-child(5) { transition-delay: 0.60s; }
+.reveal:nth-child(6) { transition-delay: 0.75s; }
+.reveal:nth-child(7) { transition-delay: 0.90s; }
+.reveal:nth-child(8) { transition-delay: 1.05s; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .slide { padding: clamp(24px, 4vh, 48px) clamp(16px, 6vw, 40px); }
+  .card-row { flex-direction: column; }
+  .two-col { flex-direction: column; }
+  .element-row { gap: clamp(8px, 3vw, 16px); }
+  .year-row { gap: clamp(4px, 2vw, 8px); }
+  .cross-container { gap: clamp(16px, 4vw, 32px); }
+  .ten-gods-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Force font on ALL elements (prevent 新細明體 fallback) ── */
+* { font-family: var(--f-body); }
+h1, h2, h3, .slide-title, .card-title, .section-label, th { font-family: var(--f-title); }
+.slide-footer, .mono, code { font-family: var(--f-mono); }
+.checkmark-list { font-family: var(--f-body); }
+
+/* ── Washi Paper Texture Overlay (from v19) ── */
+.slide .washi-texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: url(#washi);
+  mix-blend-mode: multiply;
+  opacity: 0.25;
+}
+
+
+/* ── Z-INDEX OVERRIDE: content always above decorations ── */
+.slide .slide-content,
+.slide .slide-content--center,
+.slide .slide-footer,
+.slide .quote { position: relative; z-index: 50 !important; }
+.slide .blob-tr,
+.slide .blob-bl,
+.slide .blob-tr-blue,
+.slide .blob-bl-gold,
+.slide .sei-decor-br,
+.slide .sei-decor-bl,
+.slide .sei-decor-tr,
+.slide .washi-texture,
+.slide .slide-inner { z-index: 0 !important; }
+
+</style>
+</head>
+<body>
+
+<!-- Washi Paper Texture SVG Filter -->
+<svg style="position:fixed;width:0;height:0;overflow:hidden;" aria-hidden="true">
+<defs>
+  <filter id="washi" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7 0.5" numOctaves="5" seed="3" stitchTiles="stitch" result="grain"/>
+    <feColorMatrix type="saturate" values="0" in="grain" result="mono"/>
+    <feComponentTransfer in="mono">
+      <feFuncR type="linear" slope="0.06" intercept="0.94"/>
+      <feFuncG type="linear" slope="0.055" intercept="0.935"/>
+      <feFuncB type="linear" slope="0.04" intercept="0.92"/>
+    </feComponentTransfer>
+  </filter>
+</defs>
+</svg>
+
+
+<!-- SVG Seigaiha Pattern Definition -->
+<svg style="position:fixed;width:0;height:0"><defs>
+<pattern id="sei" patternUnits="userSpaceOnUse" width="28" height="14">
+  <circle cx="14" cy="14" r="13" fill="none" stroke="rgba(160,135,80,0.12)" stroke-width="0.4"/>
+  <circle cx="14" cy="14" r="10.5" fill="none" stroke="rgba(160,135,80,0.09)" stroke-width="0.35"/>
+  <circle cx="14" cy="14" r="8" fill="none" stroke="rgba(160,135,80,0.06)" stroke-width="0.3"/>
+  <circle cx="0" cy="14" r="13" fill="none" stroke="rgba(160,135,80,0.12)" stroke-width="0.4"/>
+  <circle cx="28" cy="14" r="13" fill="none" stroke="rgba(160,135,80,0.12)" stroke-width="0.4"/>
+</pattern>
+</defs></svg>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- ============================================
+     SLIDE 1 — COVER
+     ============================================ -->
+<section class="slide wash-both" data-slide="1">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <div class="mono-label reveal">BAZI COURSE</div>
+    <h1 class="text-huge reveal" style="margin-bottom: clamp(6px, 1vh, 14px);">八字正課</h1>
+    <div class="gold-divider reveal"></div>
+    <p class="text-medium gold-text reveal" style="margin-bottom: clamp(28px, 5vh, 56px);">認識自己的工具，不是算命</p>
+    <p class="text-small muted-text reveal">可青老師 KeQing｜八字生活應用</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 2 — TODAY'S JOURNEY
+     ============================================ -->
+<section class="slide wash-gold" data-slide="2">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">今天的旅程</h2>
+    <div class="card-row">
+      <div class="card reveal">
+        <div class="card-label">SECTION 01</div>
+        <div class="card-title">認識自己</div>
+        <div class="card-body">排盤 / 五行 / 日主</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">SECTION 02</div>
+        <div class="card-title">人際地圖</div>
+        <div class="card-body">月支 / 馬花庫 / 合盤</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">SECTION 03</div>
+        <div class="card-title">人生節奏</div>
+        <div class="card-body">走運 / 財運 / 事業</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-label">SECTION 04</div>
+        <div class="card-title">整合</div>
+        <div class="card-body">修煉課題 / 互看</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>2</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 3 — WHAT IS BAZI
+     ============================================ -->
+<section class="slide wash-blue" data-slide="3">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">八字是什麼？</h2>
+    <ul class="bullet-list">
+      <li class="reveal">八字 ≠ 算命，是認識自己的工具</li>
+      <li class="reveal">一命二運三風水四積陰德五讀書</li>
+      <li class="reveal">命（體質）vs 運（節奏）</li>
+      <li class="reveal">四柱八字：年柱 / 月柱 / 日柱 / 時柱</li>
+    </ul>
+    <div class="quote quote--right reveal" style="margin-top: clamp(20px, 4vh, 40px);">「八字是地圖，不是宿命。你的人生，你來走。」</div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>3</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 4 — FOUR PILLARS
+     ============================================ -->
+<section class="slide wash-gold" data-slide="4">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">四柱結構</h2>
+    <div class="card-row" style="margin-top: clamp(20px, 4vh, 36px);">
+      <div class="card reveal" style="text-align: center;">
+        <div class="card-label">年柱</div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">天干</div>
+        <div class="divider"></div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">地支</div>
+      </div>
+      <div class="card reveal" style="text-align: center;">
+        <div class="card-label">月柱</div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">天干</div>
+        <div class="divider"></div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">地支</div>
+      </div>
+      <div class="card card--gold-border reveal" style="text-align: center;">
+        <div class="card-label">日柱（我）</div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">天干</div>
+        <div class="divider"></div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">地支</div>
+      </div>
+      <div class="card reveal" style="text-align: center;">
+        <div class="card-label">時柱</div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">天干</div>
+        <div class="divider"></div>
+        <div class="card-title" style="font-size: clamp(1.2rem, 2.2vw, 1.8rem); margin: clamp(10px, 2vh, 20px) 0;">地支</div>
+      </div>
+    </div>
+    <p class="text-small gold-line-text reveal" style="margin-top: clamp(20px, 4vh, 36px); text-align: center;">天干＝外在表現（面具）　地支＝內在真實（靈魂）</p>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>4</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 5 — FILL: 我的命盤
+     ============================================ -->
+<section class="slide wash-warm" data-slide="5">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction" style="margin-bottom: clamp(6px, 1vh, 12px);">翻到說明書「我的命盤」</p>
+      <p class="fill-detail">把你的四柱填進去，然後數五行各有幾個</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>5</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 6 — FIVE ELEMENTS
+     ============================================ -->
+<section class="slide wash-both" data-slide="6">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title slide-title--center reveal" style="text-align: center; width: 100%;">五行 — 五種能量狀態</h2>
+    <div class="element-row">
+      <div class="element-orb reveal">
+        <div class="orb orb-wood">木</div>
+        <div class="orb-label">向上 / 成長 / 方向</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-fire">火</div>
+        <div class="orb-label">擴散 / 熱情 / 表達</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-earth">土</div>
+        <div class="orb-label">穩定 / 承載 / 連結</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-metal">金</div>
+        <div class="orb-label">收斂 / 決定 / 界限</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-water">水</div>
+        <div class="orb-label">流動 / 思考 / 沉澱</div>
+      </div>
+    </div>
+    <p class="text-small gold-line-text reveal" style="text-align: center; margin-top: clamp(12px, 2vh, 24px);">1--2 個剛好　0 個太少　3+ 太多</p>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>6</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 7 — FIVE ELEMENT CYCLES
+     ============================================ -->
+<section class="slide wash-blue" data-slide="7">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">五行循環</h2>
+    <div style="margin: clamp(24px, 5vh, 48px) 0;">
+      <div class="info-card reveal" style="margin-bottom: clamp(16px, 3vh, 28px);">
+        <span class="text-medium" style="font-family: var(--f-title); font-weight: 700; color: var(--gold);">相生（順）</span>
+        <span class="text-medium" style="margin-left: clamp(10px, 2vw, 20px);">
+          <span class="el-wood">木</span> → <span class="el-fire">火</span> → <span class="el-earth">土</span> → <span class="el-metal">金</span> → <span class="el-water">水</span> → <span class="el-wood">木</span>
+        </span>
+        <span class="muted-text text-small" style="margin-left: clamp(10px, 2vw, 20px);">——無條件付出</span>
+      </div>
+      <div class="info-card reveal">
+        <span class="text-medium" style="font-family: var(--f-title); font-weight: 700; color: var(--gold);">相剋（制）</span>
+        <span class="text-medium" style="margin-left: clamp(10px, 2vw, 20px);">
+          <span class="el-wood">木</span> → <span class="el-earth">土</span> → <span class="el-water">水</span> → <span class="el-fire">火</span> → <span class="el-metal">金</span> → <span class="el-wood">木</span>
+        </span>
+        <span class="muted-text text-small" style="margin-left: clamp(10px, 2vw, 20px);">——制約，幫助變好</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>7</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 8 — DAY MASTER
+     ============================================ -->
+<section class="slide wash-gold" data-slide="8">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content--center">
+    <h2 class="slide-title slide-title--center reveal">日主＝你的出廠設定</h2>
+    <p class="slide-subtitle reveal">日柱的天干，就是「你」</p>
+    <div style="margin-top: clamp(24px, 5vh, 48px);">
+      <p class="text-large gold-text reveal">你是哪一個？</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>8</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 9 — TEN HEAVENLY STEMS TABLE
+     ============================================ -->
+<section class="slide wash-blue" data-slide="9">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-tr"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">十天干性格</h2>
+    <table class="data-table reveal">
+      <thead>
+        <tr><th>天干</th><th>象徵</th><th>核心天賦</th><th>要學的功課</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="el-cell-wood">甲木</td><td>大樹</td><td>領導、策略</td><td>柔軟、傾聽</td></tr>
+        <tr><td class="el-cell-wood">乙木</td><td>藤蔓</td><td>人際、美感</td><td>設界限、拒絕</td></tr>
+        <tr><td class="el-cell-fire">丙火</td><td>太陽</td><td>熱情、感染力</td><td>節奏、休息</td></tr>
+        <tr><td class="el-cell-fire">丁火</td><td>蠟燭</td><td>溫暖、洞察</td><td>照顧自己</td></tr>
+        <tr><td class="el-cell-earth">戊土</td><td>高山</td><td>穩重、擔當</td><td>放手、信任</td></tr>
+        <tr><td class="el-cell-earth">己土</td><td>黏土</td><td>包容、照顧</td><td>自信、先顧自己</td></tr>
+        <tr><td class="el-cell-metal">庚金</td><td>大刀</td><td>果斷、原則</td><td>柔軟、傾聽</td></tr>
+        <tr><td class="el-cell-metal">辛金</td><td>鑽石</td><td>品味、細膩</td><td>接受不完美</td></tr>
+        <tr><td class="el-cell-water">壬水</td><td>大海</td><td>聰明、創意</td><td>行動！不要只想</td></tr>
+        <tr><td class="el-cell-water">癸水</td><td>泉水</td><td>安靜、直覺</td><td>勇敢表達</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>9</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 10 — FILL: 出廠設定+光與影
+     ============================================ -->
+<section class="slide wash-warm" data-slide="10">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction" style="margin-bottom: clamp(6px, 1vh, 12px);">翻到說明書「我的出廠設定」+「日主的光與影」</p>
+      <p class="fill-detail">寫下你的日主、性格關鍵字、天賦和盲點</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>10</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 11 — SECTION 1 COMPLETE
+     ============================================ -->
+<section class="slide wash-both" data-slide="11">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <p class="text-large gold-text reveal" style="margin-bottom: clamp(20px, 4vh, 36px);">段落一完成</p>
+    <div class="info-card reveal" style="text-align: left;">
+      <ul class="check-list">
+        <li>排好命盤</li>
+        <li>數完五行</li>
+        <li>認識日主</li>
+        <li>找到天賦和盲點</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>11</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 12 — SECTION 2 TITLE
+     ============================================ -->
+<section class="slide wash-gold" data-slide="12">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <div class="mono-label reveal">SECTION 2</div>
+    <h1 class="text-huge reveal">人際地圖</h1>
+    <div class="gold-divider reveal"></div>
+    <p class="slide-subtitle reveal">月支看關係 / 馬花庫 / 合盤</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 13 — MONTH BRANCH RELATIONSHIPS
+     ============================================ -->
+<section class="slide wash-blue" data-slide="13">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">月支看人際關係</h2>
+    <div class="card-row">
+      <div class="card reveal">
+        <div class="card-title">感情關係</div>
+        <div class="card-body">日支 + 月支 交互 x 五行比例</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-title">和父母</div>
+        <div class="card-body">年支 + 月支 + 年柱十神</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-title">和孩子</div>
+        <div class="card-body">日主 + 時柱 + 時柱十神</div>
+      </div>
+    </div>
+    <div class="quote reveal" style="margin-top: clamp(24px, 5vh, 44px);">「月支看人際，地支看關係——了解了就不會再吵架了！」</div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>13</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 14 — FILL: 人際關係
+     ============================================ -->
+<section class="slide wash-warm" data-slide="14">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「我的人際關係」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>14</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 15 — MA HUA KU
+     ============================================ -->
+<section class="slide wash-gold" data-slide="15">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">馬花庫 — 人生三把鑰匙</h2>
+    <div class="card-row" style="margin-top: clamp(20px, 4vh, 36px);">
+      <div class="card card--fire-top reveal">
+        <div class="card-title">馬（驛馬星）</div>
+        <div class="card-body" style="margin: clamp(6px, 1vh, 14px) 0;">寅 / 申 / 巳 / 亥</div>
+        <div class="card-body" style="color: var(--el-fire); font-weight: 500;">→ 行動力</div>
+      </div>
+      <div class="card card--water-top reveal">
+        <div class="card-title">花（桃花星）</div>
+        <div class="card-body" style="margin: clamp(6px, 1vh, 14px) 0;">子 / 午 / 卯 / 酉</div>
+        <div class="card-body" style="color: var(--el-water); font-weight: 500;">→ 人緣</div>
+      </div>
+      <div class="card card--earth-top reveal">
+        <div class="card-title">庫（財庫星）</div>
+        <div class="card-body" style="margin: clamp(6px, 1vh, 14px) 0;">辰 / 戌 / 丑 / 未</div>
+        <div class="card-body" style="color: var(--el-earth); font-weight: 500;">→ 財庫</div>
+      </div>
+    </div>
+    <p class="text-small muted-text reveal" style="text-align: center; margin-top: clamp(20px, 4vh, 36px);">0 = 不足 / 1--2 = 平衡 / 3--4 = 過旺</p>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>15</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 16 — MA HUA KU DETAILS TABLE
+     ============================================ -->
+<section class="slide wash-blue" data-slide="16">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-tr"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">馬花庫解讀</h2>
+    <table class="data-table reveal">
+      <thead>
+        <tr><th></th><th>0 個（太少）</th><th>3--4 個（太多）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight: 600; color: var(--brown);">馬</td><td>不愛變動、怕改變 → 要多動</td><td>過動、定不下來 → 要靜心</td></tr>
+        <tr><td style="font-weight: 600; color: var(--brown);">花</td><td>理性、不愛社交 → 要多微笑</td><td>情緒波動大 → 不要取悅別人</td></tr>
+        <tr><td style="font-weight: 600; color: var(--brown);">庫</td><td>有始無終 → 要有紀律目標</td><td>什麼都自己扛 → 學會放手</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>16</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 17 — FILL: 馬花庫
+     ============================================ -->
+<section class="slide wash-warm" data-slide="17">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「我的馬花庫」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>17</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 18 — HE PAN INTRO
+     ============================================ -->
+<section class="slide wash-gold" data-slide="18">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">合盤 — 看關係的工具</h2>
+    <ul class="numbered-list" style="margin-top: clamp(20px, 4vh, 36px);">
+      <li class="reveal"><span class="badge">1</span> <span style="margin-left: 0.5em;">日主對日主 — 核心性格合不合（相生/相剋）</span></li>
+      <li class="reveal"><span class="badge">2</span> <span style="margin-left: 0.5em;">日支 vs 日支 — 地支衝合害</span></li>
+      <li class="reveal"><span class="badge">3</span> <span style="margin-left: 0.5em;">月令 vs 月令 — 地支衝合害</span></li>
+      <li class="reveal"><span class="badge">4</span> <span style="margin-left: 0.5em;">月令 vs 日支 — 交叉互看</span></li>
+      <li class="reveal"><span class="badge">5</span> <span style="margin-left: 0.5em;">日支 vs 月令 — 交叉互看</span></li>
+    </ul>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>18</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 19 — HE PAN CROSS
+     ============================================ -->
+<section class="slide wash-blue" data-slide="19">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title slide-title--center reveal" style="text-align: center; width: 100%;">合盤十字結構</h2>
+    <div class="cross-container reveal">
+      <div class="cross-diagram">
+        <div class="cross-label">我</div>
+        <div class="cross-grid">
+          <div class="cross-cell"></div>
+          <div class="cross-cell cross-cell--box">日主</div>
+          <div class="cross-cell"></div>
+          <div class="cross-cell cross-cell--box">月令</div>
+          <div class="cross-cell cross-cell--line">✦</div>
+          <div class="cross-cell cross-cell--box">日支</div>
+          <div class="cross-cell"></div>
+          <div class="cross-cell"></div>
+          <div class="cross-cell"></div>
+        </div>
+      </div>
+      <div class="cross-diagram">
+        <div class="cross-label">他/她</div>
+        <div class="cross-grid">
+          <div class="cross-cell"></div>
+          <div class="cross-cell cross-cell--box">日主</div>
+          <div class="cross-cell"></div>
+          <div class="cross-cell cross-cell--box">月令</div>
+          <div class="cross-cell cross-cell--line">✦</div>
+          <div class="cross-cell cross-cell--box">日支</div>
+          <div class="cross-cell"></div>
+          <div class="cross-cell"></div>
+          <div class="cross-cell"></div>
+        </div>
+      </div>
+    </div>
+    <table class="data-table reveal" style="max-width: 700px; margin: clamp(20px, 4vh, 36px) auto 0;">
+      <thead>
+        <tr><th></th><th>他的月令</th><th>他的日支</th></tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight: 600; color: var(--brown);">我的月令</td><td>衝/合/害？</td><td>衝/合/害？</td></tr>
+        <tr><td style="font-weight: 600; color: var(--brown);">我的日支</td><td>衝/合/害？</td><td>衝/合/害？</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>19</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 20 — FILL: 合盤筆記
+     ============================================ -->
+<section class="slide wash-warm" data-slide="20">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「我的合盤筆記」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>20</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 21 — SECTION 2 COMPLETE
+     ============================================ -->
+<section class="slide wash-both" data-slide="21">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content--center">
+    <p class="text-large gold-text reveal" style="margin-bottom: clamp(20px, 4vh, 36px);">段落二完成</p>
+    <div class="info-card reveal" style="text-align: left;">
+      <ul class="check-list">
+        <li>月支看人際關係</li>
+        <li>認識馬花庫</li>
+        <li>學會合盤</li>
+      </ul>
+    </div>
+    <p class="text-medium muted-text reveal" style="margin-top: clamp(24px, 5vh, 44px);">接下來——午餐休息</p>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>21</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 22 — LUNCH
+     ============================================ -->
+<section class="slide wash-warm" data-slide="22">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <h1 class="text-huge reveal">午餐休息</h1>
+    <div class="gold-divider reveal"></div>
+    <p class="text-large muted-text reveal">60 分鐘</p>
+    <p class="text-medium muted-text reveal" style="margin-top: clamp(12px, 2vh, 24px);">吃飽回來，下午更精彩</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 23 — SECTION 3 TITLE
+     ============================================ -->
+<section class="slide wash-gold" data-slide="23">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <div class="mono-label reveal">SECTION 3</div>
+    <h1 class="text-huge reveal">人生節奏</h1>
+    <div class="gold-divider reveal"></div>
+    <p class="slide-subtitle reveal">身強身弱 / 喜用色 / 走運 / 財運 / 事業</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 24 — BODY STRENGTH
+     ============================================ -->
+<section class="slide wash-blue" data-slide="24">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">身強身弱 — 最關鍵的判斷</h2>
+    <p class="slide-subtitle reveal">日主 x 月令 ＝ 你的能量狀態</p>
+    <div class="card-row" style="margin-top: clamp(20px, 4vh, 36px);">
+      <div class="card card--fire-top reveal">
+        <div class="card-title">身強</div>
+        <div class="card-body" style="margin-top: clamp(6px, 1vh, 14px);">能量充足、喜歡挑戰、適合衝</div>
+      </div>
+      <div class="card card--water-top reveal">
+        <div class="card-title">身弱</div>
+        <div class="card-body" style="margin-top: clamp(6px, 1vh, 14px);">需要支持、喜歡穩定、適合守</div>
+      </div>
+    </div>
+    <p class="text-small gold-line-text reveal" style="text-align: center; margin-top: clamp(24px, 5vh, 44px);">核心口訣：身強喜洩克煞，身弱喜印比</p>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>24</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 25 — BODY STRENGTH TABLE
+     ============================================ -->
+<section class="slide wash-gold" data-slide="25">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">身強身弱判斷表</h2>
+    <table class="data-table reveal">
+      <thead>
+        <tr><th>日主</th><th>身強月份</th><th>身弱月份</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="el-cell-wood">甲乙木</td><td>寅卯辰亥子丑</td><td>巳午未申酉戌</td></tr>
+        <tr><td class="el-cell-fire">丙丁火</td><td>寅卯辰巳午未</td><td>申酉戌亥子丑</td></tr>
+        <tr><td class="el-cell-earth">戊己土</td><td>巳午未</td><td>其餘 9 個月</td></tr>
+        <tr><td class="el-cell-metal">庚辛金</td><td>申酉戌</td><td>其餘 9 個月</td></tr>
+        <tr><td class="el-cell-water">壬癸水</td><td>申酉戌亥子丑</td><td>寅卯辰巳午未</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>25</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 26 — FAVORABLE COLORS
+     ============================================ -->
+<section class="slide wash-both" data-slide="26">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">喜用色 — 你的加分顏色</h2>
+    <div class="info-card reveal" style="margin: clamp(12px, 2vh, 24px) 0;">
+      <p class="text-medium" style="margin-bottom: clamp(6px, 0.8vh, 12px);">身強 → 喜用色＝洩克煞的五行顏色</p>
+      <p class="text-medium">身弱 → 喜用色＝印比的五行顏色</p>
+    </div>
+    <div class="element-row" style="margin-top: clamp(24px, 5vh, 44px);">
+      <div class="element-orb reveal">
+        <div class="orb orb-wood">木</div>
+        <div class="orb-label">綠色系</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-fire">火</div>
+        <div class="orb-label">紅色系</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-earth">土</div>
+        <div class="orb-label">黃色系</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-metal">金</div>
+        <div class="orb-label">白金色</div>
+      </div>
+      <div class="element-orb reveal">
+        <div class="orb orb-water">水</div>
+        <div class="orb-label">黑藍色</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>26</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 27 — HEALTH TABLE
+     ============================================ -->
+<section class="slide wash-blue" data-slide="27">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-tr"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">五行與身體</h2>
+    <table class="data-table reveal">
+      <thead>
+        <tr><th>五行</th><th>對應器官</th><th>調整方法</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="el-cell-wood">木</td><td>肝膽 / 肩頸</td><td>運動、伸展、深呼吸</td></tr>
+        <tr><td class="el-cell-fire">火</td><td>心臟 / 血壓 / 眼睛</td><td>靜心、泡腳、冥想</td></tr>
+        <tr><td class="el-cell-earth">土</td><td>脾胃 / 消化</td><td>少甜食、多動、除濕</td></tr>
+        <tr><td class="el-cell-metal">金</td><td>肺 / 皮膚</td><td>深呼吸、散步、曬太陽</td></tr>
+        <tr><td class="el-cell-water">水</td><td>腎 / 膀胱</td><td>少吃冰、泡腳、保暖</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>27</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 28 — FILL: 喜用色養生
+     ============================================ -->
+<section class="slide wash-warm" data-slide="28">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「喜用色與五行養生」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>28</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 29 — WALKING LUCK
+     ============================================ -->
+<section class="slide wash-gold" data-slide="29">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">走運時機</h2>
+    <p class="slide-subtitle reveal">未來 10 年，哪幾年是你的好運年？</p>
+    <div class="card-row" style="margin-top: clamp(20px, 4vh, 36px);">
+      <div class="info-card reveal" style="flex: 1;">
+        <div class="card-body" style="font-size: clamp(1rem, 1.6vw, 1.3rem);">不看大運（太遠）<br>看走運（有動力）</div>
+      </div>
+      <div class="info-card reveal" style="flex: 1;">
+        <div class="card-body" style="font-size: clamp(1rem, 1.6vw, 1.3rem);">走運時 → <span class="el-fire" style="font-weight: 500;">衝！</span><br>不走運時 → <span class="el-water" style="font-weight: 500;">守！</span></div>
+      </div>
+    </div>
+    <div class="quote reveal" style="margin-top: clamp(24px, 5vh, 44px);">「不看幾歲才走大運，看未來 10 年哪幾年是你的！」</div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>29</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 30 — WALKING LUCK TABLE
+     ============================================ -->
+<section class="slide wash-blue" data-slide="30">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">走運對照表</h2>
+    <table class="data-table reveal">
+      <thead>
+        <tr><th>日主</th><th>身強走運年</th><th>身弱走運年</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="el-cell-wood">甲乙木</td><td>寅卯辰亥子丑</td><td>巳午未申酉戌</td></tr>
+        <tr><td class="el-cell-fire">丙丁火</td><td>寅卯辰巳午未</td><td>申酉戌亥子丑</td></tr>
+        <tr><td class="el-cell-earth">戊己土</td><td>巳午未</td><td>其餘 9 個月</td></tr>
+        <tr><td class="el-cell-metal">庚辛金</td><td>申酉戌</td><td>其餘 9 個月</td></tr>
+        <tr><td class="el-cell-water">壬癸水</td><td>申酉戌亥子丑</td><td>寅卯辰巳午未</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>30</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 31 — YEAR TABLE 2026-2035
+     ============================================ -->
+<section class="slide wash-gold" data-slide="31">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title slide-title--center reveal" style="text-align: center; width: 100%;">2026--2035 年份對應地支</h2>
+    <div class="year-row reveal">
+      <div class="year-box">
+        <span class="year-label">2026</span>
+        <div class="year-branch" style="color: var(--el-fire);">午</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2027</span>
+        <div class="year-branch" style="color: var(--el-earth);">未</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2028</span>
+        <div class="year-branch" style="color: var(--el-metal);">申</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2029</span>
+        <div class="year-branch" style="color: var(--el-metal);">酉</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2030</span>
+        <div class="year-branch" style="color: var(--el-earth);">戌</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2031</span>
+        <div class="year-branch" style="color: var(--el-water);">亥</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2032</span>
+        <div class="year-branch" style="color: var(--el-water);">子</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2033</span>
+        <div class="year-branch" style="color: var(--el-earth);">丑</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2034</span>
+        <div class="year-branch" style="color: var(--el-wood);">寅</div>
+      </div>
+      <div class="year-box">
+        <span class="year-label">2035</span>
+        <div class="year-branch" style="color: var(--el-wood);">卯</div>
+      </div>
+    </div>
+    <p class="text-medium gold-text reveal" style="text-align: center; margin-top: clamp(20px, 4vh, 36px);">圈出你走運的年份</p>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>31</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 32 — FILL: 走運時機
+     ============================================ -->
+<section class="slide wash-warm" data-slide="32">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「我的走運時機」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>32</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 33 — ANNUAL VERIFICATION
+     ============================================ -->
+<section class="slide wash-blue" data-slide="33">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">流年驗證 — 對地支超準</h2>
+    <div class="info-card reveal" style="margin-top: clamp(20px, 4vh, 36px); max-width: 800px;">
+      <div class="card-body" style="line-height: 2.2; font-size: clamp(1rem, 1.8vw, 1.4rem);">
+        碰到<span style="color: var(--brown); font-weight: 600;">年柱</span> → 家庭、長輩變化<br>
+        碰到<span style="color: var(--brown); font-weight: 600;">月柱</span> → 工作、人際變動<br>
+        碰到<span style="color: var(--brown); font-weight: 600;">日柱</span> → 自己、伴侶、核心生活<br>
+        碰到<span style="color: var(--brown); font-weight: 600;">時柱</span> → 事業突破、晚輩
+      </div>
+    </div>
+    <div class="quote reveal" style="margin-top: clamp(24px, 5vh, 44px);">「驗證過去，你才會相信未來。」</div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>33</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 34 — FILL: 流年驗證
+     ============================================ -->
+<section class="slide wash-warm" data-slide="34">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「我的流年驗證」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>34</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 35 — TEN GODS WEALTH
+     ============================================ -->
+<section class="slide wash-gold" data-slide="35">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">十神賺錢術 — 10 種賺錢方式</h2>
+    <div class="ten-gods-grid reveal">
+      <div class="tg-item"><span class="tg-name">比肩</span>→ 人脈 / 合夥 / 社群</div>
+      <div class="tg-item"><span class="tg-name">偏財</span>→ 投資 / 副業 / 商業</div>
+      <div class="tg-item"><span class="tg-name">劫財</span>→ 業務 / 銷售 / 談判</div>
+      <div class="tg-item"><span class="tg-name">正官</span>→ 管理 / 教學 / 制度</div>
+      <div class="tg-item"><span class="tg-name">食神</span>→ 創作 / 美食 / 享受</div>
+      <div class="tg-item"><span class="tg-name">七殺</span>→ 創業 / 競爭 / 開疆</div>
+      <div class="tg-item"><span class="tg-name">傷官</span>→ 才華 / 技術 / 高風險</div>
+      <div class="tg-item"><span class="tg-name">正印</span>→ 知識變現 / 顧問</div>
+      <div class="tg-item"><span class="tg-name">正財</span>→ 穩定薪資 / 踏實</div>
+      <div class="tg-item"><span class="tg-name">偏印</span>→ 獨門技術 / 幕後</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>35</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 36 — FINANCIAL PERSONALITY TABLE
+     ============================================ -->
+<section class="slide wash-blue" data-slide="36">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">理財體質 — 五行決定存錢方式</h2>
+    <table class="data-table reveal">
+      <thead>
+        <tr><th>五行</th><th>類型</th><th>建議</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="el-cell-wood">木多</td><td>衝勁型</td><td>定時定額、不衝動</td></tr>
+        <tr><td class="el-cell-fire">火多</td><td>衝動型</td><td>自動扣款、花掉也行</td></tr>
+        <tr><td class="el-cell-earth">土多</td><td>穩健型</td><td>定存、不動產、長期持有</td></tr>
+        <tr><td class="el-cell-metal">金多</td><td>精算型</td><td>基金、ETF、分散投資</td></tr>
+        <tr><td class="el-cell-water">水多</td><td>靈活型</td><td>多元配置、保持流動</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>36</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 37 — FILL: 財運方向
+     ============================================ -->
+<section class="slide wash-warm" data-slide="37">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「我的財運方向」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>37</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 38 — CAREER TABLE
+     ============================================ -->
+<section class="slide wash-gold" data-slide="38">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">事業方向 — 五行適合什麼產業</h2>
+    <table class="data-table reveal">
+      <thead>
+        <tr><th>五行</th><th>適合產業</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="el-cell-wood">木</td><td>教育 / 文創 / 農業 / 醫療</td></tr>
+        <tr><td class="el-cell-fire">火</td><td>科技 / 行銷 / 表演 / 餐飲</td></tr>
+        <tr><td class="el-cell-earth">土</td><td>房地產 / 建設 / 服務 / 顧問</td></tr>
+        <tr><td class="el-cell-metal">金</td><td>金融 / 法律 / 精密 / 工程</td></tr>
+        <tr><td class="el-cell-water">水</td><td>物流 / 旅遊 / 傳媒 / 貿易</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>38</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 39 — FILL: 事業方向
+     ============================================ -->
+<section class="slide wash-warm" data-slide="39">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到說明書「事業與方向」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>39</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 40 — SECTION 3 COMPLETE
+     ============================================ -->
+<section class="slide wash-both" data-slide="40">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <p class="text-large gold-text reveal" style="margin-bottom: clamp(20px, 4vh, 36px);">段落三完成</p>
+    <div class="info-card reveal" style="text-align: left;">
+      <ul class="check-list">
+        <li>判斷身強身弱</li>
+        <li>找到喜用色</li>
+        <li>了解五行養生</li>
+        <li>圈出走運年份</li>
+        <li>驗證過去流年</li>
+        <li>找到賺錢方向與事業類型</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>40</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 41 — SECTION 4 TITLE
+     ============================================ -->
+<section class="slide wash-gold" data-slide="41">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <div class="mono-label reveal">SECTION 4</div>
+    <h1 class="text-huge reveal">整合</h1>
+    <div class="gold-divider reveal"></div>
+    <p class="slide-subtitle reveal">修煉課題 / 三大發現 / 互看</p>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 42 — CULTIVATION THEME
+     ============================================ -->
+<section class="slide wash-blue" data-slide="42">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr-blue"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">修煉課題 — 你這輩子的功課</h2>
+    <div style="margin-top: clamp(20px, 4vh, 36px);">
+      <div class="prompt-card reveal">你五行最多的 → 帶來什麼挑戰？</div>
+      <div class="prompt-card reveal">你五行最缺的 → 需要發展什麼？</div>
+      <div class="prompt-card reveal">回顧今天所有內容 → 你的修煉課題是什麼？</div>
+    </div>
+    <div class="quote reveal" style="margin-top: clamp(20px, 4vh, 36px);">「修煉不是修苦，是認清自己的不平衡，然後慢慢調。」</div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>42</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 43 — FILL: 修煉+發現
+     ============================================ -->
+<section class="slide wash-warm" data-slide="43">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    
+    <div class="fill-title reveal">填寫時間</div>
+    <div class="write-card reveal">
+      <p class="fill-instruction">翻到「我的修煉課題」+「三大發現」</p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>43</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 44 — PEER REVIEW
+     ============================================ -->
+<section class="slide wash-gold" data-slide="44">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">互看時間</h2>
+    <p class="slide-subtitle reveal">找一個同學，互相看對方的說明書</p>
+    <div class="info-card reveal" style="margin-top: clamp(20px, 4vh, 36px); max-width: 700px;">
+      <div class="card-body" style="line-height: 2.2; font-size: clamp(1rem, 1.8vw, 1.4rem);">
+        幫對方看看有沒有漏填的<br>
+        分享你最大的發現<br>
+        試著用今天學的幫對方解讀一個問題
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>44</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 45 — QUICK REFERENCE
+     ============================================ -->
+<section class="slide wash-blue" data-slide="45">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-tr"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content">
+    <h2 class="slide-title reveal">速查表</h2>
+    <p class="slide-subtitle reveal">說明書最後一頁有速查表，回家可以隨時翻閱</p>
+    <div class="card-row" style="margin-top: clamp(20px, 4vh, 36px);">
+      <div class="card reveal">
+        <div class="card-title">十天干 + 十二地支</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-title">五行循環</div>
+      </div>
+      <div class="card reveal">
+        <div class="card-title">走運速查 2026--2035</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>45</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 46 — CLOSING QUOTE
+     ============================================ -->
+<section class="slide wash-both" data-slide="46">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="ink-stain-bl"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-br"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <div class="divider reveal" style="max-width: 240px;"></div>
+    <p class="text-large reveal" style="color: var(--brown); margin: clamp(16px, 3vh, 28px) 0;">八字是地圖，不是宿命。</p>
+    <p class="text-large reveal" style="color: var(--brown); margin-bottom: clamp(16px, 3vh, 28px);">你的人生，你來走。</p>
+    <div class="divider reveal" style="max-width: 240px;"></div>
+    <p class="muted-text text-small reveal" style="margin-top: clamp(20px, 4vh, 36px);">— 可青老師</p>
+  </div>
+  <div class="slide-footer">
+    <span>可青老師</span>
+    <span class="line"></span>
+    <span>46</span>
+    <span class="line-r"></span>
+  </div>
+</section>
+
+<!-- ============================================
+     SLIDE 47 — THANK YOU
+     ============================================ -->
+<section class="slide wash-gold" data-slide="47">
+  <div class="washi-texture"></div>
+  <div class="ink-stain-tr"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl-gold"></div>
+  <div class="slide-inner"></div>
+  <svg class="sei-decor-bl"><rect width="100%" height="100%" fill="url(#sei)"/></svg>
+  <div class="slide-content--center">
+    <h1 class="text-huge reveal">謝謝你們</h1>
+    <div class="gold-divider reveal"></div>
+    <p class="text-medium muted-text reveal" style="margin-top: clamp(16px, 3vh, 28px);">追蹤可青老師 @keqing_bazi</p>
+    <p class="text-medium muted-text reveal">加入學員 LINE 社群</p>
+    <p class="text-small gold-line-text reveal" style="margin-top: clamp(28px, 5vh, 48px);">可青老師 KeQing｜八字生活應用</p>
+  </div>
+</section>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = document.querySelectorAll('.slide');
+    this.totalSlides = this.slides.length;
+    this.currentSlide = 0;
+    this.progressBar = document.getElementById('progress-bar');
+    this.isScrolling = false;
+    this.init();
+  }
+
+  init() {
+    this.setupIntersectionObserver();
+    this.setupKeyboardNav();
+    this.setupScrollObserver();
+    this.updateUI();
+    setTimeout(() => this.revealSlide(this.slides[0]), 100);
+  }
+
+  setupIntersectionObserver() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+          const slideIndex = parseInt(entry.target.dataset.slide) - 1;
+          this.currentSlide = slideIndex;
+          this.updateUI();
+          this.revealSlide(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    this.slides.forEach(slide => observer.observe(slide));
+  }
+
+  setupKeyboardNav() {
+    document.addEventListener('keydown', (e) => {
+      switch(e.key) {
+        case 'ArrowDown':
+        case 'ArrowRight':
+        case ' ':
+        case 'PageDown':
+          e.preventDefault();
+          this.goToSlide(this.currentSlide + 1);
+          break;
+        case 'ArrowUp':
+        case 'ArrowLeft':
+        case 'PageUp':
+          e.preventDefault();
+          this.goToSlide(this.currentSlide - 1);
+          break;
+        case 'Home':
+          e.preventDefault();
+          this.goToSlide(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          this.goToSlide(this.totalSlides - 1);
+          break;
+      }
+    });
+  }
+
+  setupScrollObserver() {
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const scrollPos = window.scrollY;
+        const windowH = window.innerHeight;
+        const idx = Math.round(scrollPos / windowH);
+        if (idx !== this.currentSlide && idx >= 0 && idx < this.totalSlides) {
+          this.currentSlide = idx;
+          this.updateUI();
+        }
+      }, 50);
+    });
+  }
+
+  goToSlide(index) {
+    if (index < 0 || index >= this.totalSlides) return;
+    this.currentSlide = index;
+    this.slides[index].scrollIntoView({ behavior: 'smooth' });
+    this.updateUI();
+  }
+
+  revealSlide(slideEl) {
+    const reveals = slideEl.querySelectorAll('.reveal');
+    reveals.forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add('visible');
+      }, i * 50);
+    });
+  }
+
+  updateUI() {
+    const progress = ((this.currentSlide + 1) / this.totalSlides) * 100;
+    this.progressBar.style.width = `${progress}%`;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  new SlidePresentation();
+});
+</script>
+</body>
+</html>
